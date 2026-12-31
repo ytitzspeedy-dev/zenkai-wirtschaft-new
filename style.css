@@ -13,33 +13,10 @@ body { min-height: 100vh; background: #06070d; color: var(--ink); font-family: v
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 #fx, #top { pointer-events: none; }
 #top { z-index: 50; }
-/* Darkens the effects behind the working pages so text stays readable. */
-body:not([data-view="jutsu"]) #fx { opacity: .45; }
-body:not([data-view="jutsu"])::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(#05060ca8, #05060cdc); }
-body[data-view="jutsu"] { height: 100vh; overflow: hidden; user-select: none; touch-action: none; cursor: crosshair; }
+/* Darkens the effects behind the pages so text stays readable. */
+#fx { opacity: .45; }
+body::before { content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(#05060ca8, #05060cdc); }
 
-#info { position: fixed; z-index: 2; top: calc(var(--nav, 7rem) + 1rem); left: clamp(1rem, 5vw, 5rem); max-width: min(30rem, calc(100% - 2rem)); pointer-events: none; text-shadow: 0 2px 12px #000, 0 0 4px #000; }
-body:not([data-view="jutsu"]) :is(#info, #hint) { display: none; }
-#info:not([hidden]) > * { animation: rise .7s cubic-bezier(.2,.8,.2,1) backwards; }
-#info > :nth-child(2) { animation-delay: .06s; }
-#info > :nth-child(3) { animation-delay: .12s; }
-#info > :nth-child(4) { animation-delay: .18s; }
-#info > :nth-child(5) { animation-delay: .24s; }
-#kanji { font: 900 clamp(5rem, 17vh, 10rem)/1 var(--mincho); color: var(--accent); text-shadow: 0 0 20px var(--glow), 0 0 60px var(--glow); }
-#name { font: italic clamp(2.6rem, 8vw, 5.5rem)/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-#german { color: var(--accent); letter-spacing: .4em; text-transform: uppercase; font-size: .8rem; margin: .4rem 0 1rem; }
-#text { line-height: 1.55; margin-bottom: 1rem; }
-#facts { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; font-size: .9rem; border-left: 2px solid var(--accent); padding-left: 1rem; }
-#facts dt { color: var(--accent); }
-#hint { position: fixed; z-index: 2; inset: auto 1rem 1rem; text-align: center; font-size: .8rem; opacity: .8; text-shadow: 0 0 6px #000; pointer-events: none; }
-
-@keyframes rise { from { opacity: 0; translate: -2rem 0; filter: blur(8px); } }
-
-@media (max-width: 700px), (max-height: 620px) {
-  #text { display: none; }
-  #kanji { font-size: 4rem; }
-  #facts { font-size: .75rem; }
-}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

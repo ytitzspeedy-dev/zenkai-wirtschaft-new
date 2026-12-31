@@ -7,7 +7,6 @@
     Z.renderInventory();
     Z.renderBill();
     Z.renderArchive();
-    Z.renderCraft();
   };
 
   // A copy of the item picture arcs from the click into the scroll.
@@ -26,7 +25,6 @@
   };
 
   function show(view) {
-    document.body.dataset.view = view;
     for (const page of document.querySelectorAll('.page')) page.hidden = page.dataset.page !== view;
     for (const tab of document.querySelectorAll('#tabs button')) tab.setAttribute('aria-pressed', tab.dataset.tab === view);
     particles.length = 0;
@@ -37,8 +35,6 @@
     if (tab) show(tab.dataset.tab);
   };
   addEventListener('storage', (e) => { if (e.key === 'wirtschaftsrechner') location.reload(); });
-
-  new ResizeObserver(() => document.body.style.setProperty('--nav', `${$('nav').offsetHeight}px`)).observe($('nav'));
 
   show('wirtschaft');
   Z.render();

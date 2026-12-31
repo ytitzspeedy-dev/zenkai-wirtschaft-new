@@ -1,4 +1,4 @@
-// Particle helpers. Drawn and updated in script.js.
+// Particle helpers. Drawn and updated in loop.js.
 const TAU = Math.PI * 2;
 const rand = (a, b) => a + Math.random() * (b - a);
 const particles = [];
@@ -33,8 +33,3 @@ const rock = (size, extra) => ({
   shape: Array.from({ length: 7 }, (_, i) => [Math.cos(i / 7 * TAU) * rand(.65, 1.25), Math.sin(i / 7 * TAU) * rand(.65, 1.25)]),
   ...extra,
 });
-const flame = (x, y, size, extra) => ({ type: 'glow', x, y, size, color: Math.random() < .3 ? 'yellow' : 'orange', ...extra });
-
-// Per element: idle runs every frame, hold while charging (c = 0..1),
-// strike on click, release after charging.
-const ELEMENTS = {};

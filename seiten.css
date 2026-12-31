@@ -36,19 +36,8 @@
 .panel .roll .open { flex: 1; min-width: 0; text-align: left; font-weight: 700; overflow-wrap: anywhere; }
 .open small { display: block; font-weight: 400; color: #a5101c; }
 
-/* Workshop and ledger */
-.board.craft { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Ledger */
 .board.ledger { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-.mat { display: flex; align-items: center; gap: .5rem; font-size: .83rem; padding: .25rem 0; }
-.mat .pic { width: 1.8rem; height: 1.8rem; font-size: 1.2rem; flex: none; }
-.mat span { flex: 1; }
-#recipes { display: grid; gap: .55rem; max-height: 40rem; overflow-y: auto; }
-.recipe { display: grid; gap: .45rem; padding: .7rem .85rem; background: #ffffff08; border-left: 3px solid var(--glow); transition: translate .2s, background .2s; }
-.recipe:hover { translate: 4px 0; background: #ffffff12; }
-.recipe h3 { font: italic 1.25rem var(--display); letter-spacing: .08em; }
-.recipe summary { font-size: .8rem; cursor: pointer; opacity: .85; }
-.recipe details p { font-size: .83rem; }
-.recipe input { width: 4rem; }
 #list { list-style: none; display: grid; gap: .4rem; }
 #list li { display: flex; align-items: center; gap: 1rem; padding: .6rem .8rem; background: #ffffff08; border-left: 3px solid var(--glow); }
 #list li div { flex: 1; overflow-wrap: anywhere; }
@@ -67,7 +56,7 @@ dialog::backdrop { background: #000b; backdrop-filter: blur(4px); }
 
 /* Smaller screens */
 @media (max-width: 1200px) {
-  .board, .board.craft { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .board { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
   .board > :nth-child(3) { grid-column: 1 / -1; }
 }
 @media (max-width: 1250px) {
@@ -75,7 +64,7 @@ dialog::backdrop { background: #000b; backdrop-filter: blur(4px); }
   #tabs button { padding: .55rem .8rem; }
 }
 @media (max-width: 800px) {
-  .board, .board.craft, .board.ledger, .plates { grid-template-columns: minmax(0, 1fr); }
+  .board, .board.ledger, .plates { grid-template-columns: minmax(0, 1fr); }
   .plates { gap: .8rem; }
   .paper .fields { grid-template-columns: 1fr; }
   #nav { justify-content: center; }

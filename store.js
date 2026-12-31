@@ -1,5 +1,5 @@
 // Shared data and helpers. Storage keys and format match the previous site,
-// so existing invoices, recipes and bookings carry over on the same domain.
+// so existing invoices and bookings carry over on the same domain.
 const Z = {};
 Z.$ = (id) => document.getElementById(id);
 Z.el = (tag, props = {}, ...children) => {
@@ -36,8 +36,8 @@ Z.save = () => {
 };
 
 Z.pic = (item) => {
-  const src = item.img || (art[item.name] && !item.custom ? artUrl(item.name) : null);
-  return src ? Z.el('img', { className: 'pic', src, alt: '', draggable: false }) : Z.el('span', { className: 'pic', textContent: item.icon || '📦' });
+  const src = item.img || (art[item.name] && !item.custom ? artUrl(item.name) : !item.icon || item.icon === '📦' ? artUrl('Schriftrolle') : null);
+  return src ? Z.el('img', { className: 'pic', src, alt: '', draggable: false }) : Z.el('span', { className: 'pic', textContent: item.icon });
 };
 
 Z.toast = (text) => {

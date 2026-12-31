@@ -21,7 +21,6 @@
 
 /* Page frame */
 #pages { position: relative; z-index: 2; max-width: 96rem; margin: 0 auto; padding: 0 clamp(.75rem, 2vw, 2rem); }
-body[data-view="jutsu"] :is(#pages, #foot) { display: none; }
 #foot { position: relative; z-index: 2; padding: 0 1rem 1.5rem; text-align: center; font-size: .8rem; opacity: .75; }
 #foot a { color: var(--accent); }
 .page { animation: enter .45s cubic-bezier(.2,.8,.2,1); padding-bottom: 3rem; }
