@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zenkai Wirtschaft – Testseite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Zenkai Wirtschaft</h1>
+    <p>Testwebsite</p>
+  </header>
+  <main class="card">
+    <h2>Es funktioniert</h2>
+    <p>Diese Seite dient zum Testen des neuen Repositorys.</p>
+    <button id="test-button" type="button">Testen</button>
+    <p id="result" aria-live="polite">Noch nicht geklickt.</p>
+  </main>
+  <script>
+    let clicks = 0;
+    document.getElementById('test-button').addEventListener('click', () => {
+      clicks += 1;
+      document.getElementById('result').textContent = `JavaScript läuft. Klicks: ${clicks}`;
+    });
+  </script>
+</body>
+</html>
