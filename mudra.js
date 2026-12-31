@@ -12,7 +12,7 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
       <div id="mPad"></div>
       <div class="row" id="mControls"><input id="mName" class="grow" maxlength="20" placeholder="Dein Name" aria-label="Dein Name">
         <button type="button" class="main" id="mStart">Training starten</button></div>
-      <p class="mute">Tippe die Buchstaben der Reihe nach. Jedes richtige Zeichen bringt 0,5 s, jedes falsche kostet 1 s. Läuft die Zeit ab, endet der Lauf. Alle 5 Runden steigst du zwei Stufen auf.</p>
+      <p class="mute">Tippe die Buchstaben der Reihe nach. Jedes richtige Zeichen bringt 0,5 s, jedes falsche kostet 1 s. Läuft die Zeit ab, endet der Lauf. Alle 5 Runden steigst du eine Stufe auf.</p>
     </section>
     <section class="panel">
       <div class="panel-head"><h2 data-k="榜">Bestenliste <small id="mTotal"></small></h2></div>
@@ -108,7 +108,7 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
     $('mState').className = 'good';
     const promote = run.rounds % 5 === 0 && run.level < LEVELS.length - 1;
     if (promote) {
-      run.level = Math.min(LEVELS.length - 1, run.level + 2);
+      run.level++;
       Z.jutsu('昇格', 'Aufstieg!', `Jetzt ${LEVELS[run.level][0]}`);
     }
     run.timer = setTimeout(() => { $('mState').className = ''; round(); }, promote ? 1300 : 600);
