@@ -1,6 +1,10 @@
 # zenkai-wirtschaft-new
 
-Website mit Auswahlmenü für die fünf Chakra-Naturen aus Naruto. Zum Ansehen `index.html` im Browser öffnen.
+Wirtschaftsseite für den Zenkai DE RP Server. Zum Ansehen `index.html` im Browser öffnen.
 
-- Menü oder Tasten `1`–`5` wählen die Natur, `Esc` führt zurück.
-- Maus bewegen, klicken, halten und loslassen löst die Effekte aus.
+- **Wirtschaft:** Budget, Lager und Rechnung. Klick auf eine Ressource: +1, mit Shift +10. Klick auf die Mengen-Marke: −1 (Shift −10). ✎ oder Rechtsklick: bearbeiten (Preis in Ryo, Bild, deaktivieren, löschen).
+- **Werkstatt:** Rezepte und benötigte Materialien.
+- **Kassenbuch:** Buchungen und Budgetverlauf.
+- **Jutsu:** die fünf Chakra-Designs zum Ausprobieren, Tasten `1`–`5` wechseln das Design.
+
+Die Daten werden nur im jeweiligen Browser gespeichert, im selben Format wie auf der alten Seite.

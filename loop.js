@@ -54,15 +54,18 @@ function frame(now) {
   if (current) {
     // A short press stays a click; charging starts after 180 ms.
     mouse.charge = mouse.downAt === null ? 0 : Math.max(0, Math.min(1, (time - mouse.downAt - .18) / 1.2));
-    current.idle(dt, mouse);
+    // While working, cursor effects stay off screen so they do not cover the interface.
+    current.idle(dt, document.body.dataset.view === 'jutsu' ? mouse : { x: -999, y: -999, moved: 0 });
     if (mouse.charge > 0) current.hold(dt, mouse, mouse.charge);
   }
 
   background?.({ mouse: toShader(mouse.x, mouse.y), time, mode: current?.mode ?? 0, charge: mouse.charge, fade, imp: impacts, flash });
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  ctx.lineCap = ctx.lineJoin = 'round';
+  for (const c of [ctx, topCtx]) {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    c.lineCap = c.lineJoin = 'round';
+  }
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
     p.age += dt;
@@ -74,10 +77,11 @@ function frame(now) {
     p.y += p.vy * dt;
     p.rot += p.vr * dt;
     steer(p, dt);
-    ctx.save();
-    ctx.globalCompositeOperation = SOLID.has(p.type) ? 'source-over' : 'lighter';
-    DRAW[p.type](ctx, p, 1 - p.age / p.life);
-    ctx.restore();
+    const layer = p.top ? topCtx : ctx;
+    layer.save();
+    layer.globalCompositeOperation = SOLID.has(p.type) ? 'source-over' : 'lighter';
+    DRAW[p.type](layer, p, 1 - p.age / p.life);
+    layer.restore();
   }
 
   shaking *= Math.exp(-dt * 9);

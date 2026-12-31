@@ -1,6 +1,9 @@
 const bgCanvas = document.getElementById('bg');
 const fxCanvas = document.getElementById('fx');
 const ctx = fxCanvas.getContext('2d');
+// Particles flagged `top` are drawn above the interface.
+const topCanvas = document.getElementById('top');
+const topCtx = topCanvas.getContext('2d');
 const background = createBackground(bgCanvas);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -24,8 +27,8 @@ function resize() {
   W = innerWidth;
   H = innerHeight;
   dpr = Math.min(devicePixelRatio || 1, 2);
-  fxCanvas.width = W * dpr;
-  fxCanvas.height = H * dpr;
+  fxCanvas.width = topCanvas.width = W * dpr;
+  fxCanvas.height = topCanvas.height = H * dpr;
   // The shader is the expensive part, so it renders below screen resolution.
   bgCanvas.width = Math.round(W * Math.min(dpr, 1) * .65);
   bgCanvas.height = Math.round(H * Math.min(dpr, 1) * .65);
@@ -33,6 +36,7 @@ function resize() {
 
 function select(key) {
   current = ELEMENTS[key] || null;
+  localStorage.setItem('zenkai-design', current ? key : '');
   particles.length = 0;
   clearImpacts();
   flash[2] = 0;
@@ -60,7 +64,7 @@ function point(e) {
 
 addEventListener('pointermove', point);
 addEventListener('pointerdown', (e) => {
-  if (!current || e.button !== 0 || e.target.closest('#menu')) return;
+  if (!current || e.button !== 0 || document.body.dataset.view !== 'jutsu' || e.target.closest('#nav')) return;
   point(e);
   mouse.downAt = time;
   current.strike(mouse.x, mouse.y);
@@ -71,7 +75,7 @@ addEventListener('pointerup', () => {
 });
 for (const type of ['pointercancel', 'blur']) addEventListener(type, () => { mouse.downAt = null; });
 addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select, dialog')) return;
   if (e.key === 'Escape') select(null);
   const key = Object.keys(ELEMENTS)[e.key - 1];
   if (key) select(key);

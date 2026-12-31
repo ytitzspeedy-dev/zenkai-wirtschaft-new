@@ -3,12 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zenkai Wirtschaft – Chakra Naturen</title>
+  <title>Zenkai Wirtschaft · Zenkai DE RP</title>
+  <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="rolle.css">
+  <link rel="stylesheet" href="seiten.css">
 </head>
-<body data-element="none">
+<body data-element="none" data-view="wirtschaft">
   <canvas id="bg" aria-hidden="true"></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
+
+  <nav id="nav">
+    <div class="brand"><img src="logo.png" alt="Zenkai DE"><span>Wirtschaft</span></div>
+    <div id="tabs">
+      <button type="button" data-tab="wirtschaft"><b>商</b>Wirtschaft</button>
+      <button type="button" data-tab="werkstatt"><b>鍛</b>Werkstatt</button>
+      <button type="button" data-tab="kassenbuch"><b>帳</b>Kassenbuch</button>
+      <button type="button" data-tab="jutsu"><b>術</b>Jutsu</button>
+    </div>
+    <div id="menu" role="group" aria-label="Chakra-Design">
+      <button type="button" data-el="raiton" title="Raiton · Blitz">雷</button>
+      <button type="button" data-el="katon" title="Katon · Feuer">火</button>
+      <button type="button" data-el="suiton" title="Suiton · Wasser">水</button>
+      <button type="button" data-el="doton" title="Doton · Erde">土</button>
+      <button type="button" data-el="futon" title="Fūton · Wind">風</button>
+      <button type="button" data-el="" title="Zenkai · Standard">全</button>
+    </div>
+  </nav>
+
+  <div id="pages"></div>
+  <footer id="foot">© 2026 iTzSpeedy · <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener">Für Zenkai DE RP</a></footer>
 
   <main id="info" aria-live="polite" hidden>
     <p id="kanji" aria-hidden="true"></p>
@@ -17,18 +42,21 @@
     <p id="text"></p>
     <dl id="facts"></dl>
   </main>
-
-  <p id="title">Wähle deine Chakra-Natur</p>
-
-  <nav id="menu" aria-label="Chakra-Natur auswählen">
-    <button type="button" data-el="raiton" aria-pressed="false"><b>雷</b><span>Raiton</span><small>Blitzversteck</small></button>
-    <button type="button" data-el="katon" aria-pressed="false"><b>火</b><span>Katon</span><small>Feuerversteck</small></button>
-    <button type="button" data-el="suiton" aria-pressed="false"><b>水</b><span>Suiton</span><small>Wasserversteck</small></button>
-    <button type="button" data-el="doton" aria-pressed="false"><b>土</b><span>Doton</span><small>Erdversteck</small></button>
-    <button type="button" data-el="futon" aria-pressed="false"><b>風</b><span>Fūton</span><small>Windversteck</small></button>
-  </nav>
-
   <p id="hint"></p>
+  <canvas id="top" aria-hidden="true"></canvas>
+  <p id="toast" role="status"></p>
+
+  <dialog id="dlg" aria-label="Gegenstand bearbeiten">
+    <form method="dialog" id="dForm">
+      <h2>Gegenstand</h2>
+      <label>Name<input id="dName" maxlength="40" autocomplete="off"></label>
+      <label>Preis (Ryo)<input id="dPrice" type="number" min="0"></label>
+      <label>Symbol<input id="dIcon" maxlength="4"></label>
+      <label>Eigenes Bild<input id="dImg" type="file" accept="image/*"></label>
+      <label class="check"><input id="dOff" type="checkbox"> Deaktiviert</label>
+      <div class="row"><button class="main" id="dSave" value="save">Speichern</button><button value="cancel" formnovalidate>Abbrechen</button><button type="button" class="danger" id="dDelete">Löschen</button></div>
+    </form>
+  </dialog>
 
   <script src="shader.js"></script>
   <script src="effects.js"></script>
@@ -38,5 +66,13 @@
   <script src="jutsu.js"></script>
   <script src="script.js"></script>
   <script src="loop.js"></script>
+  <script src="art.js"></script>
+  <script src="store.js"></script>
+  <script src="inventar.js"></script>
+  <script src="rechnung.js"></script>
+  <script src="archiv.js"></script>
+  <script src="werkstatt.js"></script>
+  <script src="kassenbuch.js"></script>
+  <script src="start.js"></script>
 </body>
 </html>
