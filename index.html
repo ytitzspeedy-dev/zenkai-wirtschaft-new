@@ -3,26 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zenkai Wirtschaft – Testseite</title>
+  <title>Zenkai Wirtschaft – Chakra Naturen</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <header>
-    <h1>Zenkai Wirtschaft</h1>
-    <p>Testwebsite</p>
-  </header>
-  <main class="card">
-    <h2>Es funktioniert</h2>
-    <p>Diese Seite dient zum Testen des neuen Repositorys.</p>
-    <button id="test-button" type="button">Testen</button>
-    <p id="result" aria-live="polite">Noch nicht geklickt.</p>
+<body data-element="none">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <main id="info" aria-live="polite" hidden>
+    <p id="kanji" aria-hidden="true"></p>
+    <h1 id="name"></h1>
+    <p id="german"></p>
+    <p id="text"></p>
+    <dl id="facts"></dl>
   </main>
-  <script>
-    let clicks = 0;
-    document.getElementById('test-button').addEventListener('click', () => {
-      clicks += 1;
-      document.getElementById('result').textContent = `JavaScript läuft. Klicks: ${clicks}`;
-    });
-  </script>
+
+  <p id="title">Wähle deine Chakra-Natur</p>
+
+  <nav id="menu" aria-label="Chakra-Natur auswählen">
+    <button type="button" data-el="raiton" aria-pressed="false"><b>雷</b><span>Raiton</span><small>Blitzversteck</small></button>
+    <button type="button" data-el="katon" aria-pressed="false"><b>火</b><span>Katon</span><small>Feuerversteck</small></button>
+    <button type="button" data-el="suiton" aria-pressed="false"><b>水</b><span>Suiton</span><small>Wasserversteck</small></button>
+    <button type="button" data-el="doton" aria-pressed="false"><b>土</b><span>Doton</span><small>Erdversteck</small></button>
+    <button type="button" data-el="futon" aria-pressed="false"><b>風</b><span>Fūton</span><small>Windversteck</small></button>
+  </nav>
+
+  <p id="hint"></p>
+
+  <script src="shader.js"></script>
+  <script src="effects.js"></script>
+  <script src="raiton-katon.js"></script>
+  <script src="suiton-doton-futon.js"></script>
+  <script src="draw.js"></script>
+  <script src="jutsu.js"></script>
+  <script src="script.js"></script>
+  <script src="loop.js"></script>
 </body>
 </html>
