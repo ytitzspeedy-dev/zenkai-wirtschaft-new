@@ -12,7 +12,7 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
       <div id="mPad"></div>
       <div class="row" id="mControls"><input id="mName" class="grow" maxlength="20" placeholder="Dein Name" aria-label="Dein Name">
         <button type="button" class="main" id="mStart">Training starten</button></div>
-      <p class="mute">Tippe die Buchstaben der Reihe nach. Jedes richtige Zeichen bringt 0,5 s, jedes falsche kostet 1 s. Läuft die Zeit ab, endet der Lauf. Alle 5 Runden steigst du eine Stufe auf.</p>
+      <p class="mute">Tippe die Buchstaben der Reihe nach. Jedes falsche Zeichen kostet 1 s. Läuft die Zeit ab, endet der Lauf. Alle 5 Runden steigst du eine Stufe auf.</p>
     </section>
     <section class="panel">
       <div class="panel-head"><h2 data-k="榜">Bestenliste <small id="mTotal"></small></h2></div>
@@ -24,7 +24,7 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
 (() => {
   const { $, el } = Z;
   // name, keys, seconds, XP per round
-  const LEVELS = [['Genin', 4, 6, 10], ['Chunin', 6, 7.5, 20], ['Konin', 8, 9, 35], ['Jonin', 10, 10.5, 50], ['Kage', 12, 12, 75]];
+  const LEVELS = [['Genin', 4, 4.5, 10], ['Chunin', 6, 5.5, 20], ['Konin', 8, 6.5, 35], ['Jonin', 10, 7.5, 50], ['Kage', 12, 8.5, 75]];
   const SEALS = '子丑寅卯辰巳午未申酉戌亥';
   const KEY = 'mudra-bestenliste';
   let chosen = 0, run = null;
@@ -77,7 +77,7 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
 
   function tick() {
     const left = run.end - performance.now();
-    $('mTime').style.width = `${Math.min(100, Math.max(0, left / run.length * 100))}%`;
+    $('mTime').style.width = `${Math.max(0, left / run.length * 100)}%`;
     if (left <= 0) return finish('Zeit abgelaufen.');
     run.raf = requestAnimationFrame(tick);
   }
@@ -91,7 +91,6 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
       seal.className = 'wrong';
       return;
     }
-    run.end += 500;
     seal.className = 'done';
     const box = seal.getBoundingClientRect();
     Z.burst(box.x + box.width / 2, box.y + box.height / 2, 8);
