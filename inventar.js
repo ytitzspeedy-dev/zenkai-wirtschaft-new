@@ -3,13 +3,13 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
 <section class="page" data-page="wirtschaft">
   <header class="head" data-kanji="商"><h1>Wirtschaft</h1><p>Bestand, Kasse und Abrechnung an einem Ort.</p></header>
   <div class="plates">
-    <label class="plate"><span>Budget der Wirtschaft</span><input id="eco" type="number" step="any" placeholder="0"><small>Ryo</small></label>
-    <label class="plate"><span>Aktueller Kontostand</span><input id="account" type="number" step="any" placeholder="0"><small>Ryo</small></label>
-    <div class="plate"><span>Differenz</span><b id="diff"></b></div>
+    <label class="panel plate"><span data-k="予">Budget der Wirtschaft</span><input id="eco" type="number" step="any" placeholder="0"><small>Ryo</small></label>
+    <label class="panel plate"><span data-k="財">Aktueller Kontostand</span><input id="account" type="number" step="any" placeholder="0"><small>Ryo</small></label>
+    <div class="panel plate"><span data-k="差">Differenz</span><b id="diff"></b></div>
   </div>
   <div class="board">
     <section class="panel inventory">
-      <div class="panel-head"><h2>Gegenstände <small id="count"></small></h2><button type="button" class="main" id="new">＋ Neu</button></div>
+      <div class="panel-head"><h2 data-k="蔵">Gegenstände <small id="count"></small></h2><button type="button" class="main" id="new">＋ Neu</button></div>
       <div class="row"><input id="search" type="search" class="grow" placeholder="Suchen …" aria-label="Gegenstände suchen">
         <button type="button" id="vList">Liste</button><button type="button" id="vInv">Kacheln</button></div>
       <label class="check"><input id="showOff" type="checkbox"> Deaktivierte anzeigen</label>

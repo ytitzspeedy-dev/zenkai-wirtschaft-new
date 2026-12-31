@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="rolle.css">
   <link rel="stylesheet" href="seiten.css">
+  <link rel="stylesheet" href="effekte.css">
 </head>
 <body data-element="none">
   <canvas id="bg" aria-hidden="true"></canvas>
@@ -37,8 +38,8 @@
   <p id="toast" role="status"></p>
 
   <dialog id="dlg" aria-label="Gegenstand bearbeiten">
-    <form method="dialog" id="dForm">
-      <h2>Gegenstand</h2>
+    <form method="dialog" id="dForm" class="panel">
+      <h2 data-k="具">Gegenstand</h2>
       <label>Name<input id="dName" maxlength="40" autocomplete="off"></label>
       <label>Preis (Ryo)<input id="dPrice" type="number" min="0"></label>
       <label>Symbol<input id="dIcon" maxlength="4"></label>
@@ -60,6 +61,7 @@
   <script src="rechnung.js"></script>
   <script src="archiv.js"></script>
   <script src="kassenbuch.js"></script>
+  <script src="effekte.js"></script>
   <script src="start.js"></script>
 </body>
 </html>

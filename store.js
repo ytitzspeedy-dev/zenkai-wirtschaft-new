@@ -18,12 +18,15 @@ Z.write = (key, value) => {
 
 Z.state = (() => {
   const base = [['Chakra-Metall', 50000], ['Eisenbarren', 5000], ['Eisenerz', 1000], ['Exemplare', 250], ['Goldbarren', 5000], ['Goldnugget', 1000], ['Harz', 250], ['Holz', 500], ['Steinsalz', 1000], ['Titanbarren', 5000], ['Titanerz', 1000]];
-  const extra = ['Kupfer', 'Kohle', 'Fell', 'Fleisch', 'Lachs', 'Lavendel', 'Bambussprosse', 'Nori-Algen', 'Wildhonig'];
+  const extra = ['Kupferbarren', 'Kohle', 'Fell', 'Fleisch', 'Lachs', 'Lavendel', 'Bambussprosse', 'Nori-Algen', 'Wildhonig'];
   const s = Z.read('wirtschaftsrechner', null) || { items: base.map(([name, price], id) => ({ id, name, price })), cart: {}, budget: 0 };
   if (!s.res2) {
     extra.forEach((name, n) => { if (!s.items.some((i) => i.name === name)) s.items.push({ id: 100 + n, name, price: 0 }); });
     s.res2 = true;
   }
+  // The seeded copper entry was renamed; id and price stay, so invoices keep working.
+  const copper = s.items.find((i) => i.id === 100 && i.name === 'Kupfer');
+  if (copper && !s.items.some((i) => i.name === 'Kupferbarren')) copper.name = 'Kupferbarren';
   return Object.assign(s, { saved: s.saved || [], from: s.from || '', to: s.to || '', eco: s.eco ?? s.budget ?? '' });
 })();
 

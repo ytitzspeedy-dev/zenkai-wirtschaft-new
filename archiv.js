@@ -1,7 +1,7 @@
 // Saved invoices, shown as rolled-up scrolls.
 document.querySelector('.board').insertAdjacentHTML('beforeend', `
 <aside class="panel archive">
-  <div class="panel-head"><h2>Archiv</h2></div>
+  <div class="panel-head"><h2 data-k="庫">Archiv</h2></div>
   <form class="row" id="storeForm"><input id="saveName" class="grow" placeholder="Name der Rechnung" aria-label="Name der Rechnung"><button class="main">Speichern</button></form>
   <div id="saved"></div>
   <p class="mute">Mehrere Belege zu einer Sammelrechnung verbinden.</p>

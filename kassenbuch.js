@@ -4,12 +4,12 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
   <header class="head" data-kanji="帳"><h1>Kassenbuch</h1><p>Übergaben und Budgetbewegungen festhalten.</p></header>
   <div class="board ledger">
     <form class="panel" id="bookForm">
-      <div class="panel-head"><h2>Übergabe festhalten</h2></div>
+      <div class="panel-head"><h2 data-k="渡">Übergabe festhalten</h2></div>
       <div class="fields"><label>Budget (Ryo)<input id="amount" type="number" step="any" placeholder="0"></label>
         <label>Empfänger<input id="lTo" placeholder="Name"></label><label>Absender<input id="lFrom" placeholder="Name"></label></div>
       <button class="main wide">Buchung speichern</button>
     </form>
-    <section class="panel"><div class="panel-head"><h2>Verlauf <small id="lInfo"></small></h2><button type="button" id="lCopy">Verlauf kopieren</button></div><ol id="list"></ol></section>
+    <section class="panel"><div class="panel-head"><h2 data-k="史">Verlauf <small id="lInfo"></small></h2><button type="button" id="lCopy">Verlauf kopieren</button></div><ol id="list"></ol></section>
   </div>
 </section>`);
 
@@ -40,6 +40,7 @@ Z.$('pages').insertAdjacentHTML('beforeend', `
     Z.write('budgetverlauf', entries);
     $('bookForm').reset();
     render();
+    Z.jutsu('任務完了', 'Mission abgeschlossen', 'Buchung gespeichert');
   };
   $('lCopy').onclick = async () => {
     if (await Z.copy(entries.map((e) => `${e.date} | ${Z.ryo(e.amount)} | Von: ${e.from} | An: ${e.to}`).join('\n'))) Z.toast('Verlauf kopiert.');

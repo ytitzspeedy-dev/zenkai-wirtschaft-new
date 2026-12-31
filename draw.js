@@ -22,9 +22,50 @@ const line = (ctx, points, width, color) => {
 };
 
 // Types drawn opaque; everything else is added as light.
-const SOLID = new Set(['rock', 'leaf']);
+const SOLID = new Set(['rock', 'leaf', 'shuriken', 'smoke']);
 
 const DRAW = {
+  wisp(ctx, p, k) {
+    ctx.globalAlpha = k * .8;
+    ctx.fillStyle = p.color;
+    circle(ctx, p.x, p.y, p.size * k);
+    ctx.fill();
+  },
+  ring(ctx, p, k) {
+    ctx.globalAlpha = k;
+    circle(ctx, p.x, p.y, p.size * (1 - k * k));
+    ctx.strokeStyle = p.color;
+    ctx.lineWidth = 1 + 7 * k;
+    ctx.stroke();
+  },
+  shuriken(ctx, p, k) {
+    ctx.globalAlpha = Math.min(1, k * 3);
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.age * p.vr);
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const a = i * TAU / 8, r = p.size * (i % 2 ? .38 : 1.5);
+      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx.closePath();
+    ctx.fillStyle = '#cfd8e3';
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#1b0f0a';
+    ctx.stroke();
+    circle(ctx, 0, 0, p.size * .25);
+    ctx.fillStyle = '#1b0f0a';
+    ctx.fill();
+  },
+  smoke(ctx, p, k) {
+    ctx.globalAlpha = Math.min(1, k * 1.8);
+    circle(ctx, p.x, p.y, p.size * (1.5 - k * .7));
+    ctx.fillStyle = '#efeae0';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#8d877c';
+    ctx.stroke();
+  },
   bolt(ctx, p, k) {
     ctx.globalAlpha = k;
     line(ctx, p.path, 16 * p.width, '#2f5bff30');

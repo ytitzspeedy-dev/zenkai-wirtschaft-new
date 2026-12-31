@@ -7,9 +7,11 @@ const L = (d, c, w, x = '') => P(d, 'none', `stroke="${c}" stroke-width="${w}" $
 const E = (cx, cy, rx, ry, f, x = '') => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${x}/>`;
 const G = (t, body) => `<g transform="${t}">${body}</g>`;
 const T = (x, y, s, text, c = INK) => `<text x="${x}" y="${y}" font-size="${s}" font-family="'Yu Mincho','MS Mincho',serif" font-weight="900" text-anchor="middle" fill="${c}" stroke="none">${text}</text>`;
-const tag = (x, y, kanji) => G(`translate(${x} ${y}) rotate(10)`, L('M0-20Q-9-17-6-11', '#c4202e', 2.5) + P('M-12-13H12V18H-12Z', '#f6e7bd') + L('M-9-10H9V15H-9Z', '#c4202e', 1.2) + T(0, 9, 17, kanji));
 const ingot = (top, front, side) => P('M0 16L40 0L68 10L28 28Z', top) + P('M0 16L28 28L26 46L-5 31Z', front) + P('M28 28L68 10L72 28L26 46Z', side)
   + S('M52 21L68 14L70 26L48 36Z', '#000', 'opacity=".22"') + L('M10 16L38 5', '#fff', 3) + L('M46 7L51 9', '#fff', 3);
+// Ingot with its kanji stamped into the front face.
+const bar = (top, front, side, kanji, mark = INK) => ingot(top, front, side) + G('translate(12 35.5) skewY(23)', T(0, 0, 15, kanji, mark));
+const star = (x, y, r) => S(`M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`, '#fff');
 const rock = (base, dark, light) => P('M12 66L20 40L40 24L68 25L87 46L85 70L64 85L29 83Z', base) + S('M68 25L87 46L85 70L64 85L56 58Z', dark)
   + S('M21 40L40 24L68 25L56 42L35 48Z', light) + L('M56 58V42L68 25M35 48L56 42', INK, 1.5);
 const ring = E(0, -31, 6, 6, 'none', 'stroke-width="5"') + E(0, -31, 6, 6, 'none', 'stroke="#aab4c0" stroke-width="2"');
@@ -17,22 +19,19 @@ const kunai = ring + P('M-4-25H4V-9H-4Z', '#c4202e') + L('M-4-21L4-18M-4-15L4-12
 const nugget = P('M-10 2L-6-8L4-10L11-2L7 8L-5 9Z', '#ffd23f') + S('M11-2L7 8L-5 9L1 1Z', '#c8860f') + L('M-5-4L1-7', '#fff', 2.5);
 const puff = P('M-16 6C-24 2-18-10-9-8C-8-18 8-18 9-8C20-10 24 4 14 7C10 14-4 12-6 8C-9 12-15 11-16 6Z', '#f1ece0');
 const art = {
- 'Chakra-Metall': ['#2fd0ff', G('rotate(42 50 50)',
-   S('M50-6C32 14 38 28 30 40C40 36 36 52 42 58H58C68 48 60 40 72 30C60 32 68 14 50-6Z', '#5fd4ff', 'opacity=".75"')
-   + P('M42 52V16L50 2L58 16V52Z', '#dff6ff') + S('M50 3L57 16V51H50Z', '#7fb4cf')
-   + [64, 75, 86].map((y) => E(66, y, 8, 6.5, '#c99a3b') + E(67, y, 3.5, 2.8, INK)).join('')
-   + P('M43 58H57V90H43Z', '#2c2430') + L('M43 65L57 71M43 73L57 79M43 81L57 87', '#c9b08a', 2.5)
-   + P('M32 51H68V59H32Z', '#c99a3b'))],
- 'Eisenbarren': ['#9fb4c8', G('translate(9 21) scale(1.08)', ingot('#cfd7de', '#8d98a4', '#5d6772')) + tag(73, 70, '鉄')],
- 'Goldbarren': ['#ffb11f', ['translate(41 43)', 'translate(10 50)', 'translate(20 24)'].map((t) => G(`${t} scale(.7)`, ingot('#ffe566', '#e6a51c', '#a8690c'))).join('') + tag(78, 74, '金')],
- 'Titanbarren': ['#57c8ff', G('translate(9 21) scale(1.08)', ingot('#e3f1ff', '#8fb6d6', '#4f7397') + L('M14 34L22 26M10 30L14 26', '#fff', 2.5)) + tag(73, 70, '鈦')],
+ 'Chakra-Metall': ['#2fd0ff', S('M-9 36C-18 18-4 14-3-4C6 8 12 2 17-17C24-2 32-4 39-19C43-3 52-4 58-14C60 0 70 2 77-7C74 10 88 18 76 36C62 50 12 52-9 36Z', '#35b8ff', 'opacity=".7"')
+   + S('M0 30C-4 16 8 14 10 4C16 12 24 8 27-4C31 6 40 4 45-6C48 6 58 6 63 0C63 12 74 18 68 30C54 46 16 46 0 30Z', '#b9f1ff', 'opacity=".75"')
+   + bar('#cdf4ff', '#3f86d0', '#234a92', '気', '#eaffff') + L('M14 17L25 14L32 19L45 11L56 12', '#fff', 1.8) + star(66, -4, 6) + star(2, 6, 4)],
+ 'Eisenbarren': ['#9fb4c8', bar('#cfd7de', '#8d98a4', '#5d6772', '鉄')],
+ 'Goldbarren': ['#ffb11f', ['translate(41 43)', 'translate(10 50)'].map((t) => G(`${t} scale(.7)`, ingot('#ffe566', '#e6a51c', '#a8690c'))).join('') + G('translate(20 24) scale(.7)', bar('#ffe566', '#e6a51c', '#a8690c', '金')) + star(77, 30, 6)],
+ 'Titanbarren': ['#57c8ff', bar('#e3f1ff', '#8fb6d6', '#4f7397', '鈦') + star(62, 2, 5)],
  'Eisenerz': ['#e8742a', rock('#74675f', '#4a403a', '#a29389') + S('M22 62l12-8 8 6-6 10-10 1zM60 68l10-7 8 5-9 10zM40 33l9-3 3 7-9 3z', '#dd7430') + G('translate(65 35) rotate(40)', kunai)],
  'Titanerz': ['#57c8ff', rock('#6d7f97', '#43526a', '#9db0c6') + P('M38 44L34 18L43 7L51 20L49 44Z', '#c8efff') + S('M43 8L50 20L48 43H43Z', '#63acd8')
    + P('M52 48L62 22L74 17L73 31L63 52Z', '#c8efff') + S('M74 18L73 31L63 51L63 34Z', '#63acd8') + P('M28 58L17 36L27 30L40 52Z', '#c8efff') + L('M39 19L41 32M22 37L27 46', '#fff', 2.5)],
- 'Goldnugget': ['#ffb11f', E(31, 30, 14, 14, '#6fbf45') + E(69, 30, 14, 14, '#6fbf45') + P('M13 54C13 39 28 35 50 35S87 39 87 54C90 77 72 87 50 87S10 77 13 54Z', '#6fbf45')
-   + S('M86 50C90 77 72 87 50 87C70 81 82 70 80 47Z', '#3f8a2c') + E(31, 28, 9, 9, '#fff') + E(69, 28, 9, 9, '#fff') + E(33, 29, 4, 5, INK) + E(67, 29, 4, 5, INK) + L('M24 49Q50 62 76 49', INK, 3)
-   + G('translate(29 73) rotate(-12) scale(1.5)', nugget) + G('translate(72 73) rotate(16) scale(1.4)', nugget) + G('translate(50 79) scale(1.65)', nugget)],
- 'Kupfer': ['#ff7a3c', rock('#c46a3a', '#873d1f', '#ee9d6a') + S('M20 64l10-9 9 4-4 11-10 2zM58 30l9-1 8 10-9 3zM50 70l9-4 4 8-10 4z', '#4fc4a0') + tag(75, 70, '銅')],
+ 'Goldnugget': ['#ffb11f', P('M22 57L26 34L42 21L63 18L79 32L83 54L72 72L50 79L31 72Z', '#ffd23f') + S('M26 34L42 21L63 18L55 37L40 44Z', '#fff1a6') + S('M63 18L79 32L83 54L64 52L55 37Z', '#f0ae1c')
+   + S('M83 54L72 72L50 79L52 61L64 52Z', '#b9750a') + S('M26 34L40 44L52 61L50 79L31 72L22 57Z', '#e59f14') + L('M26 34L40 44L55 37L63 18M40 44L52 61L64 52L83 54M55 37L64 52M52 61L50 79', INK, 1.4)
+   + G('translate(22 75) rotate(-10) scale(1.15)', nugget) + G('translate(78 76) rotate(20) scale(1.05)', nugget) + star(37, 30, 8) + star(78, 20, 6) + star(70, 62, 4)],
+ 'Kupferbarren': ['#ff7a3c', bar('#ffb98c', '#cc6c3c', '#8c3e1e', '銅', '#ffe3cf') + S('M46 9l8-2 5 5-9 2zM60 30l6-3 2 7-6 3z', '#4fc4a0') + star(16, 10, 5)],
 };
 Object.assign(art, {
  'Kohle': ['#ff4a1f', P('M50 3C38 19 44 28 34 36C30 31 30 23 30 23C16 40 16 62 34 76H68C86 62 84 42 71 27C71 35 66 40 62 40C68 24 60 14 50 3Z', '#f5581c') + S('M52 24C44 36 48 42 40 50C34 46 34 44 34 44C28 58 34 70 44 74H62C76 62 70 50 66 44C64 50 60 52 56 52C60 40 58 32 52 24Z', '#ffc53d')
@@ -40,7 +39,7 @@ Object.assign(art, {
    + S('M23 54L44 56L33 66ZM62 53L83 57L68 66ZM45 40L63 45L49 52Z', '#6b6270') + L('M22 76l9-6 7 5M60 76l9-4 6 8M42 55l7 6 7-3', '#ff7a1a', 3)],
  'Steinsalz': ['#ff9fb0', P('M6 66H94C90 83 72 90 50 90S10 83 6 66Z', '#7a3f22') + E(50, 66, 44, 8, '#b0643a')
    + P('M20 68V43L29 32L40 41V68Z', '#f6c4b8') + P('M58 68V40L69 31L79 43V68Z', '#f6c4b8') + P('M37 70V23L49 9L63 23V70Z', '#ffe1d8')
-   + S('M50 11L62 23V69H50ZM30 34L39 42V67H30ZM69 33L78 43V67H69Z', '#dc958a') + L('M42 27V56M25 45V60', '#fff', 3) + tag(81, 71, '塩')],
+   + S('M50 11L62 23V69H50ZM30 34L39 42V67H30ZM69 33L78 43V67H69Z', '#dc958a') + L('M42 27V56M25 45V60', '#fff', 3) + T(50, 86, 14, '塩', '#f6e7bd')],
  'Harz': ['#ff9a1f', P('M50 6C42 25 21 43 21 63a29 29 0 0 0 58 0C79 43 58 25 50 6Z', '#f39a14') + S('M62 30C72 43 79 52 79 63C79 80 66 92 50 92C66 84 72 74 70 60C69 48 66 40 62 30Z', '#b85c06')
    + L('M51 61C49 57 43 59 45 64C47 70 59 69 60 60C61 50 47 46 39 54C31 63 36 77 51 77C60 77 66 72 68 65M39 54L27 50L33 61L28 72L40 70', '#6b2c04', 3.5) + L('M42 30C34 42 29 49 29 59', '#fff6cf', 5)],
  'Holz': ['#63b545', G('rotate(-22 50 56)', P('M24 36H74V76H24Z', '#8a5228') + S('M24 63H74V76H24Z', '#5d3416') + E(74, 56, 8, 20, '#6b3b1b') + L('M40 44h20M48 56h22M38 68h14', INK, 2)
@@ -78,8 +77,19 @@ Object.assign(art, {
  'Schriftrolle': ['#ff9a3c', P('M20 29H80V73H20Z', '#f6e7bd') + S('M20 62H80V73H20Z', '#d8c08a') + P('M9 21H22V81H9ZM78 21H91V81H78Z', '#96302a') + P('M11 13H20V21H11ZM80 13H89V21H80ZM11 81H20V89H11ZM80 81H89V89H80Z', '#c99a3b') + T(50, 62, 32, '封', '#b3121f')],
 });
 
-// Pinselkreis hinter jedem Symbol
-const enso = (c) => `<g opacity=".6" stroke-linecap="round">${L('M80 20C60 3 28 5 13 30C-1 55 13 85 40 93C66 100 90 83 94 58', c, 7)}${L('M94 58C95 48 93 40 88 32', c, 3)}${E(89, 88, 3, 3, c)}${E(95, 79, 1.5, 1.5, c)}</g>`;
+// Pinselkreis hinter jedem Symbol, Mittelpunkt 50/50
+const enso = (c) => `<g opacity=".6" stroke-linecap="round">${L('M81 19A44 44 0 1 0 92.5 61.4', c, 7)}${L('M92.5 61.4A44 44 0 0 0 94 48', c, 3)}${E(88, 83, 3, 3, c)}${E(93, 74, 1.5, 1.5, c)}</g>`;
+// Jedes Motiv wird vermessen und mittig in den Kreis eingepasst.
+const probe = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+probe.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+document.body.append(probe);
+for (const entry of Object.values(art)) {
+  probe.innerHTML = `<g>${entry[1]}</g>`;
+  const { x, y, width, height } = probe.firstChild.getBBox();
+  const s = Math.min(78 / Math.max(width, height), 96 / Math.hypot(width, height));
+  entry[1] = G(`translate(50 50) scale(${s.toFixed(3)}) translate(${-(x + width / 2)} ${-(y + height / 2)})`, entry[1]);
+}
+probe.remove();
 window.art = art;
 window.artUrl = (name) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">${enso(art[name][0])}<g stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${art[name][1]}</g></svg>`);
 })();

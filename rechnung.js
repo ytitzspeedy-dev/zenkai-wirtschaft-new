@@ -1,14 +1,13 @@
 // The invoice, written on a paper scroll.
 document.querySelector('.board').insertAdjacentHTML('beforeend', `
-<section class="scroll" id="scroll">
-  <div class="paper">
-    <div class="panel-head"><div><h2>Rechnung</h2><small id="stamp-info"></small></div><button type="button" id="clear">Leeren</button></div>
+<section class="panel bill" id="scroll">
+    <div class="panel-head"><div><h2 data-k="巻">Rechnung</h2><small id="stamp-info"></small></div><button type="button" id="clear">Leeren</button></div>
     <form class="row" id="addForm"><select id="pick" class="grow" aria-label="Gegenstand"></select>
       <input id="qty" type="number" min="1" value="1" aria-label="Menge"><button class="main">Hinzufügen</button></form>
     <details id="import"><summary>Positionen aus Text übernehmen</summary>
       <textarea id="importText" rows="3" placeholder="6x Eisenerz, 3x Holz"></textarea><button type="button" id="load">Übernehmen</button></details>
     <div id="cart" aria-live="polite"></div>
-    <div class="sumline"><span>Rechnungsbetrag</span><b id="total"></b></div>
+    <div class="sumline"><span id="rank"><i></i>Rang</span><span>Rechnungsbetrag</span><b id="total"></b></div>
     <div class="fields">
       <label>Budget (Ryo)<input id="budget" type="number" min="0" placeholder="0"></label>
       <label>Ausgestellt von<input id="from" placeholder="Name"></label>
@@ -22,11 +21,11 @@ document.querySelector('.board').insertAdjacentHTML('beforeend', `
       <button type="button" id="log">Kassenbucheintrag kopieren</button>
     </div>
     <div id="seal" aria-hidden="true"></div>
-  </div>
 </section>`);
 
 (() => {
   const { $, el, state } = Z;
+  let seen = new Map(); // quantities of the last render, to highlight what changed
   const today = () => new Date().toLocaleDateString('de-DE');
 
   Z.setQty = (id, amount) => {
@@ -51,7 +50,7 @@ document.querySelector('.board').insertAdjacentHTML('beforeend', `
       return b;
     };
     input.onchange = () => Z.setQty(item.id, input.value);
-    return el('div', { className: 'line' }, Z.pic(item),
+    return el('div', { className: seen.get(item.id) === n ? 'line' : 'line fresh' }, Z.pic(item),
       el('div', { className: 'what' }, item.name, el('small', { textContent: `${Z.ryo(item.price)} / Stück` })),
       el('div', { className: 'stepper' }, button('−', 'verringern', (s) => n - s), input, button('+', 'erhöhen', (s) => n + s)),
       el('b', { textContent: Z.ryo(item.price * n) }),
@@ -63,9 +62,21 @@ document.querySelector('.board').insertAdjacentHTML('beforeend', `
     $('pick').replaceChildren(...state.items.filter((i) => !i.off).map((i) => new Option(`${i.name} – ${Z.ryo(i.price)}`, i.id)));
     if ([...$('pick').options].some((o) => o.value === pick)) $('pick').value = pick;
     $('cart').replaceChildren(...lines.map(row));
+    seen = new Map(lines.map((l) => [l.item.id, l.n]));
     if (!lines.length) $('cart').append(el('p', { className: 'empty', textContent: 'Die Schriftrolle ist leer. Klicke links auf ein Material.' }));
     $('stamp-info').textContent = `${today()} · ${lines.reduce((a, l) => a + l.n, 0)} Stück`;
     Z.count($('total'), total);
+    // Mission rank like in the shinobi world.
+    const [letter, color] = [[500000, 'S', '#ff3b5c'], [150000, 'A', '#ff8a2a'], [50000, 'B', '#ffd23f'], [10000, 'C', '#4fd6a0'], [0, 'D', '#9aa4b5']].find(([min]) => total >= min).slice(1);
+    const badge = $('rank').firstChild;
+    if (badge.textContent !== letter) {
+      badge.textContent = letter;
+      badge.style.setProperty('--rank', color);
+      badge.className = '';
+      badge.offsetWidth;
+      badge.className = 'up';
+    }
+    $('fill').parentElement.classList.toggle('over', rest < 0);
     $('fill').style.width = `${Math.min(100, budget ? total / budget * 100 : 0)}%`;
     $('restName').textContent = rest < 0 ? 'Es fehlen' : 'Rückgeld';
     Z.count($('rest'), Math.abs(rest));
