@@ -33,8 +33,11 @@
     for (const page of document.querySelectorAll('.page')) page.hidden = page.dataset.page !== view;
     for (const tab of document.querySelectorAll('#tabs button')) tab.setAttribute('aria-pressed', tab.dataset.tab === view);
     particles.length = 0;
+    $('footSum').hidden = view !== 'wirtschaft';
+    if (view !== 'training') Z.mudraStop();
     scrollTo(0, 0);
   }
+  $('footSum').onclick = () => $('scroll').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
   $('tabs').onclick = (e) => {
     const tab = e.target.closest('button');
     if (tab) show(tab.dataset.tab);

@@ -66,6 +66,7 @@ document.querySelector('.board').insertAdjacentHTML('beforeend', `
     if (!lines.length) $('cart').append(el('p', { className: 'empty', textContent: 'Die Schriftrolle ist leer. Klicke links auf ein Material.' }));
     $('stamp-info').textContent = `${today()} · ${lines.reduce((a, l) => a + l.n, 0)} Stück`;
     Z.count($('total'), total);
+    $('footSum').textContent = `Rechnung: ${Z.ryo(total)}`;
     // Mission rank like in the shinobi world.
     const [letter, color] = [[500000, 'S', '#ff3b5c'], [150000, 'A', '#ff8a2a'], [50000, 'B', '#ffd23f'], [10000, 'C', '#4fd6a0'], [0, 'D', '#9aa4b5']].find(([min]) => total >= min).slice(1);
     const badge = $('rank').firstChild;

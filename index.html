@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b12">
   <title>Zenkai Wirtschaft · Zenkai DE RP</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="style.css">
@@ -10,6 +11,7 @@
   <link rel="stylesheet" href="rolle.css">
   <link rel="stylesheet" href="seiten.css">
   <link rel="stylesheet" href="effekte.css">
+  <link rel="stylesheet" href="mudra.css">
 </head>
 <body data-element="none">
   <canvas id="bg" aria-hidden="true"></canvas>
@@ -20,6 +22,7 @@
     <div id="tabs">
       <button type="button" data-tab="wirtschaft"><b>商</b>Wirtschaft</button>
       <button type="button" data-tab="kassenbuch"><b>帳</b>Kassenbuch</button>
+      <button type="button" data-tab="training"><b>印</b>Mudra-Training</button>
     </div>
     <div id="menu" role="group" aria-label="Chakra-Design">
       <button type="button" data-el="raiton" title="Raiton · Blitz">雷</button>
@@ -32,7 +35,7 @@
   </nav>
 
   <div id="pages"></div>
-  <footer id="foot">© 2026 iTzSpeedy · <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener">Für Zenkai DE RP</a></footer>
+  <footer id="foot"><span>© 2026 iTzSpeedy · <a href="https://discord.gg/zenkaide" target="_blank" rel="noopener">Für Zenkai DE RP</a></span><button type="button" id="footSum"></button></footer>
 
   <canvas id="top" aria-hidden="true"></canvas>
   <p id="toast" role="status"></p>
@@ -62,6 +65,7 @@
   <script src="archiv.js"></script>
   <script src="kassenbuch.js"></script>
   <script src="effekte.js"></script>
+  <script src="mudra.js"></script>
   <script src="start.js"></script>
 </body>
 </html>

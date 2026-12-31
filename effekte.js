@@ -52,7 +52,7 @@
       el('p', {}, el('strong', { textContent: title }), el('small', { textContent: text }))));
     const node = cut;
     document.body.append(node);
-    setTimeout(() => node.remove(), 1400);
+    setTimeout(() => node.remove(), 1200);
   };
 
   const ACTIONS = { '写': ['写輪眼', 'Sharingan!', 'Rechnung kopiert'], '帳': ['任務完了', 'Mission erfüllt', 'Kassenbucheintrag kopiert'],

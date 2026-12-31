@@ -1,15 +1,26 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root { color-scheme: dark; --accent: #ffb35c; --glow: #e0431b; --ink: #eef1f6; --font: "Segoe UI", system-ui, sans-serif;
-  --display: "Haettenschweiler", "Impact", "Arial Narrow", sans-serif; --mincho: "Yu Mincho", "MS Mincho", serif; }
-body[data-element="raiton"] { --accent: #a9d4ff; --glow: #3f6fff; --font: "Bahnschrift", "Segoe UI", sans-serif; }
+  --display: "Haettenschweiler", "Impact", "Arial Narrow", sans-serif; --mincho: "Yu Mincho", "MS Mincho", serif;
+  /* One motion language for the whole site. */
+  --ease: cubic-bezier(.22,1,.36,1); --t1: .18s; --t2: .35s; --t3: .55s; }
+/* Registered colours cross-fade when the chakra nature changes. */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #ffb35c; }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: #e0431b; }
+/* Text grows with large screens; everything sized in rem follows. */
+html { font-size: clamp(16px, 8px + .55vw, 22px); }
+body[data-element="raiton"] { --accent: #a9d4ff; --glow: #3f6fff; }
 body[data-element="katon"]  { --accent: #ffc163; --glow: #f2420c; }
 body[data-element="suiton"] { --accent: #8ff0ff; --glow: #0a7fd0; }
 body[data-element="doton"]  { --accent: #e8bd82; --glow: #95602a; }
 body[data-element="futon"]  { --accent: #c4ffe9; --glow: #159c76; }
 [hidden] { display: none !important; }
 
-body { min-height: 100vh; background: #06070d; color: var(--ink); font-family: var(--font); overflow-x: hidden; }
+body { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(2.8rem + env(safe-area-inset-bottom)); background: #06070d; color: var(--ink); font-family: var(--font); overflow-x: hidden;
+  transition: --accent var(--t3) var(--ease), --glow var(--t3) var(--ease);
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+img, svg { -webkit-user-drag: none; }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 #fx, #top { pointer-events: none; }
 #top { z-index: 50; }

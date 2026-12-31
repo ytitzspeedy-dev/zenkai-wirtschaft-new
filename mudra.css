@@ -1,0 +1,36 @@
+.board.dojo { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+#arena { scroll-margin: 6rem 0 3.5rem; }
+#mLevels { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.4rem, 1fr)); gap: .45rem; }
+#mLevels strong { display: block; font: italic 1.35rem var(--display); letter-spacing: .08em; text-transform: uppercase; }
+#mLevels small { display: block; font-size: .68rem; opacity: .75; }
+.panel #mLevels button[aria-pressed="true"] { background: color-mix(in srgb, var(--glow) 45%, transparent); color: #fff; }
+#mState { text-align: center; font-weight: 700; min-height: 1.5em; }
+/* Two rows of six are always reserved, so nothing jumps between rounds. */
+#mSeals { display: grid; grid-template-columns: repeat(6, minmax(0, 4.2rem)); grid-auto-rows: 4.6rem; align-content: start; justify-content: center; gap: .4rem; min-height: 9.6rem; }
+#mSeals span { display: grid; place-items: center; align-content: center; border: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 2px 12px; background: linear-gradient(#1a1e30, #0e111d); animation: rise var(--t2) var(--ease); transition: background-color var(--t1) var(--ease), scale var(--t1) var(--ease), border-color var(--t1) var(--ease); }
+#mSeals i { font: normal 900 1rem/1 var(--mincho); color: var(--accent); opacity: .8; }
+#mSeals b { font: italic 2rem/1.1 var(--display); }
+#mSeals .done { background: var(--glow); border-color: #fff; scale: .92; }
+#mSeals .done i { color: #fff; }
+#mSeals .wrong { background: #7d1822; border-color: #ff6b6b; }
+#mTime { transition: none; }
+#mPad { display: none; gap: .3rem; }
+#mPad div { display: flex; justify-content: center; gap: .25rem; }
+.panel #mPad button { flex: 1; max-width: 3rem; min-width: 0; min-height: 2.9rem; padding: 0; font-size: 1.1rem; font-weight: 700; touch-action: manipulation; }
+.table { max-height: 26rem; overflow: auto; }
+.table table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.table th, .table td { padding: .4rem .35rem; text-align: left; border-bottom: 1px dashed color-mix(in srgb, var(--accent) 30%, transparent); }
+.table th { font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
+.table tbody tr:first-child td:not(.mute) { color: var(--accent); font-weight: 700; }
+
+@media (hover: none), (max-width: 800px) { #mPad { display: grid; } }
+@media (max-width: 800px) {
+  .board.dojo { grid-template-columns: minmax(0, 1fr); }
+  /* While playing only the seals and keys matter. */
+  #arena.playing :is(#mLevels, #mControls, .mute, .panel-head) { display: none; }
+}
+@media (max-width: 480px) {
+  #mSeals { grid-auto-rows: 4rem; min-height: 8.4rem; }
+  .table table { font-size: .72rem; }
+  .table th, .table td { padding: .35rem .2rem; }
+}
