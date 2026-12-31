@@ -37,13 +37,14 @@ vec3 idle(vec2 p){
 vec3 storm(vec2 p){
   vec2 q = vec2(p.x*1.4 + time*.04, p.y*2.);
   float c = fbm(q + fbm(q*2. - time*.06));
-  vec3 col = mix(vec3(.008,.012,.03), vec3(.09,.11,.2), pow(c, 1.6) * smoothstep(-.5, .5, p.y));
+  vec3 col = mix(vec3(.02,.006,.04), vec3(.17,.07,.29), pow(c, 1.6) * smoothstep(-.5, .5, p.y));
   float d = length(p - flash.xy);
-  col += flash.z * (vec3(.25,.35,.75) * c*c * 2.2 / (1. + d*2.5) + vec3(.03,.04,.09));
-  col += vec3(.1,.2,.55) * (.05 + charge*.2) / (.12 + length(p - mouse)*(3. - charge));
-  vec2 r = vec2(p.x + p.y*.2, p.y);
-  float rain = noise(vec2(r.x*190., r.y*7. + time*17.));
-  col += vec3(.2,.25,.38) * smoothstep(.76, 1., rain) * (.35 + flash.z);
+  col += flash.z * (vec3(.55,.3,.85) * c*c * 2.2 / (1. + d*2.5) + vec3(.07,.03,.1));
+  col += vec3(.35,.12,.7) * (.05 + charge*.2) / (.12 + length(p - mouse)*(3. - charge));
+  // electric veins that jump to a new place several times a second
+  float t = floor(time*6.);
+  float veins = smoothstep(.02, 0., abs(fbm(p*3. + vec2(t*7.13, t*3.71)) - .5)) * smoothstep(.35, .7, fbm(p*1.7 - time*.4));
+  col += vec3(.6,.4,1.) * veins * .55 + vec3(.5,.45,.1) * veins*veins;
   return col;
 }
 
@@ -85,12 +86,12 @@ vec3 water(vec2 p){
   q += vec2(fbm(q + time*.2), fbm(q - time*.17)) * 1.3;
   vec2 v = voronoi(q * 1.4);
   float caustic = pow(1. - clamp(v.y - v.x, 0., 1.), 6.);
-  vec3 col = mix(vec3(.004,.04,.09), vec3(.01,.2,.33), smoothstep(-.6, .7, p.y + n.y*.4));
+  vec3 col = mix(vec3(.0,.06,.12), vec3(.0,.3,.46), smoothstep(-.6, .7, p.y + n.y*.4));
   col += vec3(.12,.5,.6) * caustic * (.22 + .3*smoothstep(-.2, .5, p.y));
   vec3 light = normalize(vec3(mouse - p, .35));
   col += vec3(.7,.95,1.) * pow(max(reflect(-light, n).z, 0.), 40.) * .5;
   float ray = noise(vec2((p.x - p.y*.35)*7. + time*.25, time*.1));
-  col += vec3(.05,.2,.25) * ray*ray * smoothstep(-.4, .5, p.y);
+  col += vec3(.1,.42,.5) * ray*ray * smoothstep(-.4, .5, p.y);
   return col;
 }
 

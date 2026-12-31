@@ -84,6 +84,6 @@ Z.burst = (x, y, amount = 18) => {
     if (mode === 3) return { ...extra, type: 'drop', size: rand(2, 4), g: 900 };
     if (mode === 4) return { ...extra, ...rock(rand(3, 7)), g: 1200 };
     if (mode === 5) return { ...extra, type: 'leaf', size: rand(5, 9), vr: rand(-12, 12), life: rand(.6, 1.1) };
-    return { ...extra, type: 'spark', color: '#bfe3ff', g: 400 };
+    return { ...extra, type: 'spark', color: '#fff27a', g: 400 };
   });
 };

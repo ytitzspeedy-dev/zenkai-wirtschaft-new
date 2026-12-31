@@ -10,7 +10,7 @@ function sprite(inner, outer) {
   g.fillRect(0, 0, 64, 64);
   return c;
 }
-const SPRITES = { orange: sprite('#ffd36bcc', '#ff4d0577'), dust: sprite('#d9ad7388', '#8a5a2c44') };
+const SPRITES = { orange: sprite('#ffd36bcc', '#ff4d0577'), dust: sprite('#d9ad7388', '#8a5a2c44'), violet: sprite('#fffbe0cc', '#8b3dff66') };
 const glow = (ctx, color, x, y, r) => ctx.drawImage(SPRITES[color], x - r, y - r, r * 2, r * 2);
 const circle = (ctx, x, y, r) => { ctx.beginPath(); ctx.arc(x, y, Math.max(r, 0), 0, TAU); };
 const line = (ctx, points, width, color) => {
@@ -22,7 +22,7 @@ const line = (ctx, points, width, color) => {
 };
 
 // Types drawn opaque; everything else is added as light.
-const SOLID = new Set(['rock', 'leaf', 'shuriken', 'smoke']);
+const SOLID = new Set(['rock', 'leaf', 'shuriken', 'smoke', 'koi', 'petal']);
 
 const DRAW = {
   wisp(ctx, p, k) {
@@ -68,9 +68,9 @@ const DRAW = {
   },
   bolt(ctx, p, k) {
     ctx.globalAlpha = k;
-    line(ctx, p.path, 16 * p.width, '#2f5bff30');
-    line(ctx, p.path, 6 * p.width, '#6f9dff80');
-    line(ctx, p.path, 1.8 * p.width, '#f4faff');
+    line(ctx, p.path, 16 * p.width, '#7a2cff40');
+    line(ctx, p.path, 6 * p.width, '#b77bffa0');
+    line(ctx, p.path, 1.8 * p.width, '#fffbe0');
   },
   spark(ctx, p, k) {
     ctx.globalAlpha = k;
@@ -124,5 +124,74 @@ const DRAW = {
     ctx.fillStyle = p.size > 10 ? '#5fae3c' : '#8ccf4d';
     ctx.fill();
     line(ctx, [[-p.size * 1.4, 0], [p.size * .7, 0]], 1, '#2c5a1c');
+  },
+  orb(ctx, p, k) {
+    ctx.globalAlpha = Math.min(1, k * 4, (1 - k) * 6);
+    glow(ctx, 'violet', p.x, p.y, p.size * 2.6);
+    for (let i = 0; i < 4; i++) {
+      const a = rand(0, TAU);
+      line(ctx, jag(p.x, p.y, p.x + Math.cos(a) * p.size * 2.2, p.y + Math.sin(a) * p.size * 2.2, 12), 1.4, '#fffbe0');
+    }
+  },
+  fireball(ctx, p, k) {
+    ctx.globalAlpha = Math.min(1, k * 5);
+    for (let i = 7; i >= 0; i--) {
+      glow(ctx, 'orange', p.x - p.vx * i * .025 + rand(-3, 3), p.y - p.vy * i * .025 + rand(-3, 3), p.size * (2.4 - i * .22));
+    }
+  },
+  ripple(ctx, p, k) {
+    ctx.strokeStyle = '#9fe8ff';
+    ctx.lineWidth = 1.5;
+    for (const scale of [1, .6]) {
+      ctx.globalAlpha = k * .8;
+      ctx.beginPath();
+      const r = p.size * (1 - k) * scale;
+      ctx.ellipse(p.x, p.y, r, r * .45, 0, 0, TAU);
+      ctx.stroke();
+    }
+  },
+  koi(ctx, p, k) {
+    ctx.globalAlpha = Math.min(1, k * 8, (1 - k) * 8) * .9;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(Math.atan2(p.vy, p.vx));
+    const s = p.size, sway = Math.sin(p.age * 6 + s) * s * .45;
+    ctx.beginPath();
+    ctx.moveTo(s, 0);
+    ctx.bezierCurveTo(s * .6, -s * .55, -s * .5, -s * .4, -s, sway * .4);
+    ctx.bezierCurveTo(-s * .5, s * .4, s * .6, s * .55, s, 0);
+    ctx.fillStyle = '#f4f1ea';
+    ctx.fill();
+    ctx.fillStyle = '#ff7a2f';
+    ctx.beginPath();
+    ctx.moveTo(-s * .9, sway * .4);
+    ctx.lineTo(-s * 1.7, sway - s * .4);
+    ctx.quadraticCurveTo(-s * 1.35, sway, -s * 1.7, sway + s * .4);
+    ctx.fill();
+    circle(ctx, s * .18, -s * .06, s * .23);
+    ctx.fill();
+    circle(ctx, -s * .42, s * .06, s * .16);
+    ctx.fill();
+    ctx.fillStyle = '#10131f';
+    for (const y of [-.17, .17]) { circle(ctx, s * .68, s * y, s * .06); ctx.fill(); }
+  },
+  petal(ctx, p, k) {
+    ctx.globalAlpha = Math.min(1, k * 4);
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.scale(1, .35 + Math.abs(Math.sin(p.age * 4 + p.size)) * .65);
+    ctx.beginPath();
+    ctx.moveTo(-p.size, 0);
+    ctx.bezierCurveTo(-p.size * .3, -p.size, p.size, -p.size * .7, p.size * .6, 0);
+    ctx.bezierCurveTo(p.size, p.size * .7, -p.size * .3, p.size, -p.size, 0);
+    ctx.fillStyle = '#ffb7cd';
+    ctx.fill();
+  },
+  gust(ctx, p, k) {
+    ctx.globalAlpha = Math.sin(k * Math.PI) * .55;
+    ctx.strokeStyle = '#d9fff0';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, p.age * 7, p.age * 7 + 4);
+    ctx.stroke();
   },
 };

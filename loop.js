@@ -1,6 +1,12 @@
 // Leaves and wind streaks swirl around the mouse.
 function steer(p, dt) {
-  if (p.type !== 'leaf' && !(current?.mode === 5 && p.type === 'spark')) return;
+  if (p.type === 'koi') {
+    // Koi swim away from the mouse.
+    const dy = p.y - mouse.y, d = Math.hypot(p.x - mouse.x, dy);
+    p.vy = d < 170 ? p.vy + dy / (d || 1) * 260 * dt : p.vy * (1 - dt);
+    return;
+  }
+  if (p.type !== 'leaf' && p.type !== 'petal' && !(current?.mode === 5 && p.type === 'spark')) return;
   const dx = p.x - mouse.x, dy = p.y - mouse.y, r = Math.hypot(dx, dy) || 1;
   if (r >= 230) return;
   const f = (1 - r / 230) * dt * 2600;
@@ -16,7 +22,8 @@ function frame(now) {
   fade = Math.min(1, fade + dt * 1.6);
   flash[2] *= Math.exp(-dt * 7);
   for (let i = 2; i < 30; i += 3) impacts[i] += dt;
-  current?.idle(dt);
+  // Fewer particles on small screens.
+  (current ?? ZENKAI).idle(dt * Math.min(1, Math.max(.45, W / 1300)));
 
   background?.({ mouse: toShader(mouse.x, mouse.y), time, mode: current?.mode ?? 0, charge: 0, fade, imp: impacts, flash });
 
